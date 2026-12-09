@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="generator" content="Observable Framework v1.13.4">
+<title>Our World in Energy | Our World In Energy</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-slate.55e203da.css">
+<link rel="preload" as="style" href="./_observablehq/stdlib/inputs.f7bf0e12.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-slate.55e203da.css">
+<link rel="stylesheet" type="text/css" href="./_observablehq/stdlib/inputs.f7bf0e12.css">
+<link rel="modulepreload" href="./_observablehq/client.6c6e66e0.js">
+<link rel="modulepreload" href="./_observablehq/runtime.13bc3751.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.3a5bae2b.js">
+<link rel="modulepreload" href="./_npm/d3@7.9.2/172963d6.js">
+<link rel="modulepreload" href="./_observablehq/stdlib/inputs.a43d632f.js">
+<link rel="modulepreload" href="./_npm/@observablehq/plot@0.6.19/2e9f152c.js">
+<link rel="modulepreload" href="./_npm/d3-dsv@3.0.2/4a4147a2.js">
+<link rel="modulepreload" href="./_npm/htl@1.0.0/11521f02.js">
+<link rel="modulepreload" href="./_npm/isoformat@0.2.1/604cb63b.js">
+<link rel="modulepreload" href="./_npm/d3-array@3.2.5/52d144d7.js">
+<link rel="modulepreload" href="./_npm/d3-axis@3.0.1/c0e5fbdf.js">
+<link rel="modulepreload" href="./_npm/d3-brush@3.0.1/321ca391.js">
+<link rel="modulepreload" href="./_npm/d3-chord@3.0.2/468a53d3.js">
+<link rel="modulepreload" href="./_npm/d3-color@3.1.1/91613843.js">
+<link rel="modulepreload" href="./_npm/d3-contour@4.0.3/8e79d948.js">
+<link rel="modulepreload" href="./_npm/d3-delaunay@6.0.6/d6c84ddb.js">
+<link rel="modulepreload" href="./_npm/d3-dispatch@3.0.2/a70bd0ef.js">
+<link rel="modulepreload" href="./_npm/d3-drag@3.0.1/47229f37.js">
+<link rel="modulepreload" href="./_npm/d3-ease@3.0.2/ca4f77fd.js">
+<link rel="modulepreload" href="./_npm/d3-fetch@3.0.2/eef84249.js">
+<link rel="modulepreload" href="./_npm/d3-force@3.0.1/c1b23a7b.js">
+<link rel="modulepreload" href="./_npm/d3-format@3.1.3/b1442952.js">
+<link rel="modulepreload" href="./_npm/d3-geo@3.1.2/e07dc79e.js">
+<link rel="modulepreload" href="./_npm/d3-hierarchy@3.1.3/d3b0a1aa.js">
+<link rel="modulepreload" href="./_npm/d3-interpolate@3.0.2/6de199be.js">
+<link rel="modulepreload" href="./_npm/d3-path@3.1.1/9eb769d3.js">
+<link rel="modulepreload" href="./_npm/d3-polygon@3.0.2/93595b54.js">
+<link rel="modulepreload" href="./_npm/d3-quadtree@3.0.2/80bafd54.js">
+<link rel="modulepreload" href="./_npm/d3-random@3.0.2/8bf3f736.js">
+<link rel="modulepreload" href="./_npm/d3-scale@4.0.3/d15d690b.js">
+<link rel="modulepreload" href="./_npm/d3-scale-chromatic@3.1.1/287966da.js">
+<link rel="modulepreload" href="./_npm/d3-selection@3.0.1/c4158eb5.js">
+<link rel="modulepreload" href="./_npm/d3-shape@3.2.1/a41eab18.js">
+<link rel="modulepreload" href="./_npm/d3-time@3.1.1/acaa76bc.js">
+<link rel="modulepreload" href="./_npm/d3-time-format@4.1.1/d561e9cd.js">
+<link rel="modulepreload" href="./_npm/d3-timer@3.0.2/ea7e7cf7.js">
+<link rel="modulepreload" href="./_npm/d3-transition@3.0.2/f861168f.js">
+<link rel="modulepreload" href="./_npm/d3-zoom@3.0.1/c1f09323.js">
+<link rel="icon" href="./_file/observable.1af93621.png" type="image/png" sizes="32x32">
+<script type="module">
+
+import {define} from "./_observablehq/client.6c6e66e0.js";
+import {registerFile} from "./_observablehq/stdlib.3a5bae2b.js";
+
+registerFile("./data/owid_energy_dataset.csv", {"name":"./data/owid_energy_dataset.csv","mimeType":"text/csv","path":"./_file/data/owid_energy_dataset.9d8efc4a.csv","lastModified":1796834791929,"size":9081888});
+
+define({id: "64123d81", inputs: ["FileAttachment"], outputs: ["rawData","regions","sources","regionalEnergyLong"], body: async (FileAttachment) => {
+const rawData = await FileAttachment("./data/owid_energy_dataset.csv").csv({ typed: true });
+const regions = ["World", "Asia", "North America", "Europe", "Africa", "South America", "Oceania"];
+
+const sources = [
+  { col: "coal_energy_twh", label: "Coal" },
+  { col: "oil_energy_twh", label: "Oil" },
+  { col: "gas_energy_twh", label: "Natural Gas" },
+  { col: "nuclear_energy_twh", label: "Nuclear" },
+  { col: "hydro_energy_twh", label: "Hydropower" },
+  { col: "wind_energy_twh", label: "Wind" },
+  { col: "solar_energy_twh", label: "Solar" },
+  { col: "other_renewables_including_bioenergy_energy_twh", label: "Bioenergy & Other Renewables" }
+];
+
+const regionalEnergyLong = rawData
+  .filter(d => regions.includes(d.country) && d.year >= 1965 && d.year <= 2024)
+  .flatMap(d =>
+    sources.map(s => ({
+      region: d.country,
+      year: d.year,
+      source: s.label,
+      twh: d[s.col] || 0
+    }))
+  );
+return {rawData,regions,sources,regionalEnergyLong};
+}});
+
+define({id: "cd9acf5c", inputs: ["view","Inputs"], outputs: ["selectedRegion"], body: (view,Inputs) => {
+  const selectedRegion = view(
+  Inputs.select(
+    ["World", "Asia", "North America", "Europe", "Africa", "South America", "Oceania"],
+    {
+      label: "Select Region:",
+      value: "World"
+    }
+  )
+);
+return {selectedRegion};
+}});
+
+define({id: "2f91986e", inputs: ["display","Plot","selectedRegion","regionalEnergyLong","d3"], body: (display,Plot,selectedRegion,regionalEnergyLong,d3) => {
+display(
+  Plot.plot({
+    //setup
+    title: `Primary Energy Consumption by Source: ${selectedRegion} (1965–2024)`,
+    subtitle: "Measured in terawatt-hours (TWh) of primary energy",
+    width: 920,
+    height: 500,
+    marginLeft: 65,
+
+    //axes
+    x: {
+      label: "Year",
+      tickFormat: d => (d % 5 === 0 ? String(d) : "")
+    },
+    y: {
+      label: "Energy Consumption (TWh)",
+      grid: true,
+      tickFormat: "~s"
+    },
+
+    //input defs
+    color: {
+      legend: true,
+      domain: [
+        "Coal",
+        "Oil",
+        "Natural Gas",
+        "Nuclear",
+        "Hydropower",
+        "Wind",
+        "Solar",
+        "Bioenergy & Other Renewables"
+      ],
+      range: [
+        "#3b3b3b", // coal
+        "#d95f02", // oil
+        "#e6ab02", // natural Gas
+        "#7570b3", // nuclear
+        "#1f78b4", // hydropower
+        "#33a02c", // wind
+        "#ffdf00", // solar
+        "#66c2a5"  // bioenergy/other
+      ]
+    },
+
+    //bars
+    marks: [
+      Plot.barY(
+        regionalEnergyLong.filter(d => d.region === selectedRegion),
+        {
+          x: "year",
+          y: "twh",
+          fill: "source",
+          insetLeft: 0.5,
+          insetRight: 0.5,
+          tip: true,
+          title: d => `${d.source} (${d.year})\n${d3.format(",.0f")(d.twh)} TWh`
+        }
+      ),
+      Plot.ruleY([0])
+    ]
+  })
+);
+}});
+
+define({id: "3a379d3a", inputs: ["rawData"], outputs: ["countryRegionMap","bubbleData"], body: (rawData) => {
+//region sort
+const countryRegionMap = {
+  "Algeria": "Africa", "Angola": "Africa", "Benin": "Africa", "Botswana": "Africa",
+  "Burkina Faso": "Africa", "Burundi": "Africa", "Cameroon": "Africa", "Cape Verde": "Africa",
+  "Central African Republic": "Africa", "Chad": "Africa", "Comoros": "Africa", "Congo": "Africa",
+  "Cote d'Ivoire": "Africa", "Democratic Republic of Congo": "Africa", "Djibouti": "Africa",
+  "Egypt": "Africa", "Equatorial Guinea": "Africa", "Eswatini": "Africa", "Ethiopia": "Africa",
+  "Gabon": "Africa", "Gambia": "Africa", "Ghana": "Africa", "Guinea": "Africa",
+  "Guinea-Bissau": "Africa", "Kenya": "Africa", "Lesotho": "Africa", "Liberia": "Africa",
+  "Libya": "Africa", "Madagascar": "Africa", "Malawi": "Africa", "Mali": "Africa",
+  "Mauritania": "Africa", "Mauritius": "Africa", "Morocco": "Africa", "Mozambique": "Africa",
+  "Namibia": "Africa", "Niger": "Africa", "Nigeria": "Africa", "Rwanda": "Africa",
+  "Sao Tome and Principe": "Africa", "Senegal": "Africa", "Seychelles": "Africa",
+  "Sierra Leone": "Africa", "South Africa": "Africa", "Tanzania": "Africa", "Togo": "Africa",
+  "Tunisia": "Africa", "Uganda": "Africa", "Zambia": "Africa", "Zimbabwe": "Africa",
+
+  "Afghanistan": "Asia", "Armenia": "Asia", "Azerbaijan": "Asia", "Bahrain": "Asia",
+  "Bangladesh": "Asia", "Cambodia": "Asia", "China": "Asia", "Cyprus": "Asia",
+  "Georgia": "Asia", "Hong Kong": "Asia", "India": "Asia", "Indonesia": "Asia",
+  "Iran": "Asia", "Iraq": "Asia", "Israel": "Asia", "Japan": "Asia", "Jordan": "Asia",
+  "Kazakhstan": "Asia", "Kuwait": "Asia", "Kyrgyzstan": "Asia", "Laos": "Asia",
+  "Lebanon": "Asia", "Malaysia": "Asia", "Mongolia": "Asia", "Myanmar": "Asia",
+  "Nepal": "Asia", "North Korea": "Asia", "Oman": "Asia", "Pakistan": "Asia",
+  "Palestine": "Asia", "Philippines": "Asia", "Qatar": "Asia", "Saudi Arabia": "Asia",
+  "Singapore": "Asia", "South Korea": "Asia", "Sri Lanka": "Asia", "Syria": "Asia",
+  "Taiwan": "Asia", "Tajikistan": "Asia", "Thailand": "Asia", "Turkey": "Asia",
+  "Turkmenistan": "Asia", "United Arab Emirates": "Asia", "Uzbekistan": "Asia",
+  "Vietnam": "Asia", "Yemen": "Asia",
+
+  "Albania": "Europe", "Austria": "Europe", "Belarus": "Europe", "Belgium": "Europe",
+  "Bosnia and Herzegovina": "Europe", "Bulgaria": "Europe", "Croatia": "Europe",
+  "Czechia": "Europe", "Denmark": "Europe", "Estonia": "Europe", "Finland": "Europe",
+  "France": "Europe", "Germany": "Europe", "Greece": "Europe", "Hungary": "Europe",
+  "Iceland": "Europe", "Ireland": "Europe", "Italy": "Europe", "Latvia": "Europe",
+  "Lithuania": "Europe", "Luxembourg": "Europe", "Malta": "Europe", "Moldova": "Europe",
+  "Montenegro": "Europe", "Netherlands": "Europe", "North Macedonia": "Europe",
+  "Norway": "Europe", "Poland": "Europe", "Portugal": "Europe", "Romania": "Europe",
+  "Russia": "Europe", "Serbia": "Europe", "Slovakia": "Europe", "Slovenia": "Europe",
+  "Spain": "Europe", "Sweden": "Europe", "Switzerland": "Europe", "Ukraine": "Europe",
+  "United Kingdom": "Europe",
+
+  "Barbados": "North America", "Canada": "North America", "Costa Rica": "North America",
+  "Cuba": "North America", "Dominica": "North America", "Dominican Republic": "North America",
+  "El Salvador": "North America", "Guatemala": "North America", "Haiti": "North America",
+  "Honduras": "North America", "Jamaica": "North America", "Mexico": "North America",
+  "Nicaragua": "North America", "Panama": "North America", "Puerto Rico": "North America",
+  "Saint Lucia": "North America", "Trinidad and Tobago": "North America",
+  "United States": "North America",
+
+  "Argentina": "South America", "Bolivia": "South America", "Brazil": "South America",
+  "Chile": "South America", "Colombia": "South America", "Ecuador": "South America",
+  "Paraguay": "South America", "Peru": "South America", "Uruguay": "South America",
+  "Venezuela": "South America",
+
+  "Australia": "Oceania", "New Zealand": "Oceania"
+};
+
+//data filter
+const bubbleData = rawData
+  .filter(d =>
+    d.iso_code &&
+    !d.iso_code.startsWith("OWID_") &&
+    d.year >= 1965 &&
+    d.year <= 2022 &&
+    d.gdp > 0 &&
+    d.population > 0 &&
+    d.total_energy_per_capita_kwh > 0 &&
+    countryRegionMap[d.country]
+  )
+  .map(d => ({
+    country: d.country,
+    region: countryRegionMap[d.country],
+    year: d.year,
+    gdpPerCapita: d.gdp / d.population,
+    energyPerCapita: d.total_energy_per_capita_kwh,
+    population: d.population
+  }));
+return {countryRegionMap,bubbleData};
+}});
+
+define({id: "5bf1ca98", inputs: ["view","Inputs"], outputs: ["bubbleRegion"], body: (view,Inputs) => {
+//region dropdown
+const bubbleRegion = view(
+Inputs.radio(
+  ["World", "Asia", "North America", "Europe", "Africa", "South America", "Oceania"],
+  {
+    label: "Region:",
+    value: "World"
+  }
+)
+);
+return {bubbleRegion};
+}});
+
+define({id: "c12a01cc", inputs: ["view","Inputs"], outputs: ["selectedYear"], body: (view,Inputs) => {
+//year slider
+const selectedYear = view(
+  Inputs.range([1965, 2022], {
+    step: 1,
+    value: 2022,
+    label: "Year:"
+  })
+);
+return {selectedYear};
+}});
+
+define({id: "ccb1c589", inputs: ["display","Plot","bubbleRegion","selectedYear","bubbleData","d3"], body: (display,Plot,bubbleRegion,selectedYear,bubbleData,d3) => {
+display(
+  Plot.plot({
+    //setup
+    title: `Energy Use per Capita vs. GDP per Capita — ${bubbleRegion} (${selectedYear})`,
+    subtitle: "Bubble size represents population; both axes use logarithmic scales",
+    width: 920,
+    height: 540,
+    marginLeft: 65,
+
+    //axes
+    x: {
+      type: "log",
+      domain: [300, 170000],
+      label: "GDP per Capita (International-$) →",
+      grid: true,
+      tickFormat: "$~s"
+    },
+    y: {
+      type: "log",
+      domain: [90, 350000],
+      label: "↑ Total Energy Consumption per Capita (kWh)",
+      grid: true,
+      tickFormat: "~s"
+    },
+    r: {
+      domain: [50000, 1450000000],
+      range: [3, 38]
+    },
+    //country/region colors
+    color: {
+      legend: true,
+      domain: ["Asia", "Europe", "North America", "South America", "Africa", "Oceania"],
+      range: ["#e41a1c", "#377eb8", "#4daf4a", "#984ea3", "#ff7f00", "#a65628"]
+    },
+
+    //bubbles
+    marks: [
+      Plot.dot(
+        bubbleData
+          .filter(d => d.year === selectedYear && (bubbleRegion === "World" || d.region === bubbleRegion))
+          .sort((a, b) => d3.descending(a.population, b.population)),
+        {
+          x: "gdpPerCapita",
+          y: "energyPerCapita",
+          r: "population",
+          fill: "region",
+          fillOpacity: 0.72,
+          stroke: "#ffffff",
+          strokeWidth: 0.7,
+          tip: true,
+          title: d =>
+            `${d.country} (${d.region}, ${d.year})\n` +
+            `GDP/capita: $${d3.format(",.0f")(d.gdpPerCapita)}\n` +
+            `Energy/capita: ${d3.format(",.0f")(d.energyPerCapita)} kWh\n` +
+            `Population: ${d3.format(",.0f")(d.population)}`
+        }
+      ),
+
+      //big country labels
+      Plot.text(
+        bubbleData.filter(
+          d =>
+            d.year === selectedYear &&
+            (bubbleRegion === "World" || d.region === bubbleRegion) &&
+            ["China", "India", "United States", "Indonesia", "Brazil", "Nigeria", "Russia", "Japan", "Germany"].includes(d.country)
+        ),
+        {
+          x: "gdpPerCapita",
+          y: "energyPerCapita",
+          text: "country",
+          dy: -10,
+          fontSize: 10,
+          fontWeight: "bold",
+          fill: "#222",
+          stroke: "white",
+          strokeWidth: 2
+        }
+      )
+    ]
+  })
+);
+}});
+
+define({id: "ab43de16", outputs: ["res","geo","worldGeo"], body: async () => {
+const res = await fetch("https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson");
+const geo = await res.json();
+
+//nix antarctica
+const worldGeo = {
+  type: "FeatureCollection",
+  features: geo.features.filter(f => f.properties.ISO_A3 !== "ATA")
+};
+return {res,geo,worldGeo};
+}});
+
+define({id: "15bed0fd", inputs: ["rawData"], outputs: ["fossilBalance2023"], body: (rawData) => {
+const fossilBalance2023 = new Map();
+
+for (const d of rawData) {
+  if (
+    d.year === 2023 &&
+    d.iso_code &&
+    !d.iso_code.startsWith("OWID_") &&
+    d.fossil_fuels_energy_twh != null
+  ) {
+    const prod =
+      (d.coal_production_twh || 0) +
+      (d.oil_production_twh || 0) +
+      (d.gas_production_twh || 0);
+    const cons = d.fossil_fuels_energy_twh;
+    const net = prod - cons;
+
+    fossilBalance2023.set(d.iso_code, {
+      country: d.country,
+      iso: d.iso_code,
+      production: prod,
+      consumption: cons,
+      netBalance: net,
+      renewablesShare: d.renewables_energy_share_pct
+    });
+  }
+}
+return {fossilBalance2023};
+}});
+
+define({id: "33292460", inputs: ["display","Plot","worldGeo","fossilBalance2023","d3"], body: (display,Plot,worldGeo,fossilBalance2023,d3) => {
+display(
+  Plot.plot({
+    //setup
+    title: "Net Non-Renewable Energy Balance by Country (2023)",
+    subtitle: "Fossil fuel production minus fossil fuel consumption (TWh) — Blue = Net Exporter, Red = Net Importer",
+    width: 960,
+    height: 520,
+    projection: "equal-earth",
+    //color grade
+    color: {
+      type: "diverging",
+      scheme: "RdBu",
+      domain: [-4500, 4500],
+      clamp: true,
+      pivot: 0,
+      legend: true,
+      label: "Net Fossil Balance (TWh: Production − Consumption)",
+      unknown: "#e6e6e6" //null values for energy cons.
+    },
+    marks: [
+      //ocean background sphere
+      Plot.sphere({ fill: "#f7fbff", stroke: "#ccc", strokeWidth: 0.5 }),
+
+      //country fills
+      Plot.geo(worldGeo, {
+        fill: f => {
+          const iso = f.properties.ADM0_A3 || f.properties.ISO_A3;
+          const row = fossilBalance2023.get(iso);
+          return row ? row.netBalance : undefined;
+        },
+        stroke: "#ffffff",
+        strokeWidth: 0.4,
+        tip: true,
+        title: f => {
+          const iso = f.properties.ADM0_A3 || f.properties.ISO_A3;
+          const name = f.properties.NAME || f.properties.ADMIN;
+          const row = fossilBalance2023.get(iso);
+
+          if (!row) {
+            return `${name}\nNo 2023 fossil consumption data reported`;
+          }
+
+          const status = row.netBalance >= 0 ? "Net Exporter" : "Net Importer";
+          const sign = row.netBalance >= 0 ? "+" : "";
+          const renText =
+            row.renewablesShare != null
+              ? `\nDomestic Renewables Share: ${row.renewablesShare.toFixed(1)}%`
+              : "";
+
+          return (
+            `${row.country} (${status})\n` +
+            `Net Balance: ${sign}${d3.format(",.0f")(row.netBalance)} TWh\n` +
+            `Fossil Production: ${d3.format(",.0f")(row.production)} TWh\n` +
+            `Fossil Consumption: ${d3.format(",.0f")(row.consumption)} TWh` +
+            renText
+          );
+        }
+      })
+    ]
+  })
+);
+}});
+
+</script>
+</head>
+<body>
+<div id="observablehq-center">
+<main id="observablehq-main" class="observablehq">
+<h1 id="our-world-in-energy" tabindex="-1"><a class="observablehq-header-anchor" href="#our-world-in-energy">Our World in Energy</a></h1>
+<h2 id="visualizing-energy-consumption-in-the-third-industrial-revolution" tabindex="-1"><a class="observablehq-header-anchor" href="#visualizing-energy-consumption-in-the-third-industrial-revolution">Visualizing Energy Consumption in the "Third Industrial Revolution"</a></h2>
+<p>Over the last sixty years, the global economic structure has undergone a dramatic transformation, described by economists as the 'Third Industrial Revolution.' Beginning in the mid-1960s, concurrent with trends of decolonization and modernization across the Middle East, Africa, South America, and Asia, and continuing through the manufacturing and digital booms of the late twentieth and early twenty-first centuries, this period would see global population more than double from ~3.3 billion to over 8 billion -- and would see global energy consumption nearly quadruple, based on OWID's energy dataset, from ~40k terawatt hours per year to over 160k tWh per year. Where North America and Europe were the primary drivers of industrial growth and energy consumption previous to this period, the last sixty years have seen industrial production and the center of economic gravity drastically shift towards East, Southeast, and West Asia. This transformation has required the aforementioned huge rise in energy consumption, predominantly through the use of coal, oil, and natural gas -- along with a much smaller proportion of renewable sources, like nuclear, wind, solar, and hydropower.</p>
+<p>This process has radically changed the patterns of the world's energy consumption, along with global standards of living and degrees of participation in the energy trade by different nations. Using six decades of data from OWID's energy dataset, the visualizations on this page trace how regional energy mixes have evolved, how economic growth drives per-capita energy demand, and where imbalances exist between countries that produce fossil fuels and those that burn them.</p>
+<div class="observablehq observablehq--block"><!--:64123d81:--></div>
+<div class="observablehq observablehq--block"><!--:cd9acf5c:--></div>
+<div class="observablehq observablehq--block"><!--:2f91986e:--></div>
+<p>To understand how global energy demand across different regions has grown, and where clean energy is replacing fossil fuels (if anywhere), we start by exploring energy consumption by type from 1965 to 2024. At the global level, energy consumption has nearly quadrupled, with wind and solar expanding rapidly in the last decade -- though still paling in comparison to the massive use of fossil fuels across the world. Comparing the different regions (via the dropdown menu) shows stark differences: Europe and North America, the traditional centers of the industrial process, have seen total energy consumption plateau or even decline since the late nineties and early two thousands (coincident with their stabilizing populations); and these regions have seen a relative growth in renewables over that same period along with a noticeable drop in the use of coal. However, these regions still primarily rely on fossil fuels, particularly natural gas and oil.</p>
+<p>Asia, on the other hand, has seen a quadrupling of its energy demand since 1985, driven by increases in the use of every energy category, primarily coal. Nearly the entire global increase in energy use stems from the Asian continent, and Asian nations continue to drive the increase in the use of coal globally, along with their vastly greater outputs of renewable energy. Where North America, in 2024, produced less than 2,000 tWh of non-nuclear renewable energies, Asia produced more than 2,000 tWh of hydropower alone. This complicates any easy picture of global energy use, as the growth of fossil-fuel based energy consumption in the last forty years is almost wholly driven by Asian economies -- and at the same time, Asian economies have driven the vast majority of the growth of renewable energy as well.</p>
+<p>While these patterns should not decrease the emphasis that North American and European nations place on achieving net-zero carbon emissions or increasing the use of renewable energies, they do reveal that human relationships to energy consumption, as it stands in the mid-2020s, primarily depend on decisions in Asian economies; and our attention, when thinking about energy consumption, should break away from the traditional Euro- and American-centric worldviews of economics and history.</p>
+<div class="observablehq observablehq--block"><!--:3a379d3a:--></div>
+<div class="observablehq observablehq--block"><!--:5bf1ca98:--></div>
+<div class="observablehq observablehq--block"><!--:c12a01cc:--></div>
+<div class="observablehq observablehq--block"><!--:ccb1c589:--></div>
+<p>While these regional totals capture the gross scale of industrial growth and energy demand, they do not show how individual standards of living match to energy demand. This bubble scatterplot compares GDP per capita against total energy consumption per capita in the period of this 'Third Industrial Revolution,' with each bubble sized by national population and colored by region. Moving the year slider from 1965 to 2022 shows how countries move along the clear diagonal trend: as countries industrialize and individual incomes rise, per-capita energy use climbs sharply alongside them. In particular, those drivers of the Asian continent (China, South Korea, and India) shoot upward and to the right as hundreds of millions of people gained access to modern electricity, manufacturing, and transportation; while at the top-right, the wealthy and energy-intensive economies of North America and Europe begin by consuming vastly more energy per capita than low-income countries in the rest of the world -- though the rest of the world clearly begins to catch up as the chart moves into the twenty-first century. The later years of the chart even see some European and North American countries shift slightly downwards on the y-axis, as those countries attempt to reduce their energy intensiveness.</p>
+<div class="observablehq observablehq--block"><!--:ab43de16:--></div>
+<div class="observablehq observablehq--block"><!--:15bed0fd:--></div>
+<div class="observablehq observablehq--block"><!--:33292460:--></div>
+<p>Looking at country-level energy consumption, however, only tells part of the story. The global energy system also depends on where fossil fuels are produced, and where they are primarily consumed. This map compares non-renewable energy production against fossil fuel consumption by country for 2023, shading net exporters in blue and net importers in red. Major producers like Russia, Saudi Arabia, Canada, and Australia stand out in deep blue, extracting thousands more terawatt-hours of coal, oil, and natural gas than their domestic economies need to consume; while net energy importers, most notably China, India, Japan, and Germany, are shaded red as their industrial and manufacturing bases rely heavily on energy imports. The deep-red of China, India, and Japan further displays how heavily these Asian nations depend on energy imports, and the degree to which global energy production has been driven by their economies' needs. Additionally, the map highlights some interesting edge cases: Norway, shaded blue as Europe's biggest energy exporter, runs over half of its own domestic energy on renewables, but profits enormously from its fossil fuel exports. The United States, despite its decades-long obsession with maintaining a stable global energy market, itself produces more fossil fuels than it consumes, suggesting that its involvement in, for instance, Middle Eastern geopolitics stems from a desire to ensure exports to energy-dependent economies in Europe and Asia, rather than from a need to secure imports for its own domestic economy. These examples display how global energy consumption and transitions depend less on how nations choose to fuel their domestic economies than on how the energy market, especially the fossil fuels market, functions as a part of global trade.</p>
+</main>
+<footer id="observablehq-footer">
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-09T12:03:11">Dec 9, 2026</a>.</div>
+</footer>
+</div>
+</body>
+</html>
