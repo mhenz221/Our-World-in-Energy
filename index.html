@@ -249,7 +249,7 @@ return {countryRegionMap,bubbleData};
 define({id: "5bf1ca98", inputs: ["view","Inputs"], outputs: ["bubbleRegion"], body: (view,Inputs) => {
 //region dropdown
 const bubbleRegion = view(
-Inputs.radio(
+Inputs.select(
   ["World", "Asia", "North America", "Europe", "Africa", "South America", "Oceania"],
   {
     label: "Region:",
